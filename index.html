@@ -44,10 +44,10 @@
   <p>gbx runs entirely on your own computer. Its developers run no servers, collect no data and have no user accounts. The full source code is public under the MIT License.</p>
 
   <h2>Install</h2>
-<pre>npm install -g @grokbuildx/gbx   # needs Node.js 22 or later
+<pre>go install github.com/acpldev/gbx@latest
 gbx set                               # add a model provider
-gbx                                   # start Grok Build with it</pre>
-  <p>Downloads, documentation and release notes: <a href="https://github.com/grokbuildx/gbx">github.com/grokbuildx/gbx</a>.</p>
+gbx                                   # launch with the selected provider</pre>
+  <p>Prebuilt release binaries, documentation and release notes: <a href="https://github.com/acpldev/gbx">github.com/acpldev/gbx</a>.</p>
 
   <h2 id="google">How gbx uses Google user data</h2>
   <p>gbx uses Google for one optional feature: <strong>syncing gbx's own settings between your computers</strong>. When you run <code>gbx cloud login</code> and choose Google Drive, gbx opens Google's sign-in page in your browser and asks for one permission:</p>
@@ -66,17 +66,17 @@ gbx                                   # start Grok Build with it</pre>
 
   <h2>Links</h2>
   <ul>
-    <li><a href="https://github.com/grokbuildx/gbx">Source code and documentation</a></li>
+    <li><a href="https://github.com/acpldev/gbx">Source code and documentation</a></li>
     <li><a href="privacy.html">Privacy Policy / 隐私政策</a></li>
     <li><a href="terms.html">Terms of Service / 服务条款</a></li>
-    <li><a href="https://github.com/grokbuildx/gbx/issues">Contact and support</a></li>
+    <li><a href="https://github.com/acpldev/gbx/issues">Contact and support</a></li>
   </ul>
 
   <h2 id="zh">中文</h2>
-  <p><strong>gbx</strong> 是一款免费、开源的开发者命令行工具，用来为编程助手 Grok Build 和 Codex 接入你选择的模型服务（OpenAI 兼容 API 与网关，或你已有的编程订阅）。gbx 只处理文本与源代码，不生成或处理图片、视频、音频。它完全在你的电脑上运行，开发者没有服务器、不收集数据，也没有账号体系。阅读本页、下载和使用 gbx 都不需要登录。</p>
+  <p><strong>gbx</strong> 是一款免费、开源的独立第三方开发者命令行工具（与 xAI、OpenAI 或 Google 无隶属关系），用来为编程助手 Grok Build 和 Codex 接入你选择的模型服务（OpenAI 兼容 API 与网关，或你已有的编程订阅）。gbx 只处理文本与源代码，不生成或处理图片、视频、音频。它完全在你的电脑上运行，开发者没有服务器、不收集数据，也没有账号体系。阅读本页、下载和使用 gbx 都不需要登录。</p>
   <p>Google 登录是可选功能，只用于在你自己的多台电脑之间同步 gbx 配置。运行 <code>gbx cloud login</code> 时，gbx 只申请 <code>drive.appdata</code> 权限，在应用专属数据文件夹中保存一个 AES-256-GCM 加密文件 <code>gbx-sync.bundle</code>；它无法访问你 Drive 中的其他文件，也不读取姓名、邮箱。Google 用户数据不会发送给 gbx 开发者、任何 AI 模型或第三方，不用于广告或训练 AI 模型，也绝不用于生成图片或 AI 非自愿亲密影像（NCII）。详见<a href="privacy.html">隐私政策</a>与<a href="terms.html">服务条款</a>。</p>
 
-  <footer>gbx is independent open-source software and is not affiliated with xAI, OpenAI or Google. · MIT License · <a href="https://github.com/grokbuildx/gbx/issues">Contact</a></footer>
+  <footer>gbx is independent, unofficial open-source software and is not affiliated with xAI, OpenAI or Google. · MIT License · <a href="https://github.com/acpldev/gbx/issues">Contact</a></footer>
 </main>
 </body>
 </html>
