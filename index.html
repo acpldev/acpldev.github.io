@@ -44,9 +44,11 @@
   <p>gbx runs entirely on your own computer. Its developers run no servers, collect no data and have no user accounts. The full source code is public under the MIT License.</p>
 
   <h2>Install</h2>
-<pre>go install github.com/acpldev/gbx@latest
+<pre>curl -fsSL https://acpldev.github.io/install.sh | bash     # macOS / Linux
+irm https://acpldev.github.io/install.ps1 | iex             # Windows (PowerShell)
 gbx set                               # add a model provider
 gbx                                   # launch with the selected provider</pre>
+  <p>Re-run the same command to upgrade. The installer verifies the release checksum; set <code>GBX_VERSION</code> to pin a version or <code>GBX_INSTALL_DIR</code> to choose the directory. Prefer Go? <code>go install github.com/acpldev/gbx@latest</code>.</p>
   <p>Prebuilt release binaries, documentation and release notes: <a href="https://github.com/acpldev/gbx">github.com/acpldev/gbx</a>.</p>
 
   <h2 id="google">How gbx uses Google user data</h2>
