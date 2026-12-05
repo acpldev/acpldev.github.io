@@ -219,7 +219,7 @@
         <div class="feature" data-l="en"><h3>Subscriptions you already have</h3><p>Use coding subscriptions you already pay for, after you sign in to them.</p></div>
         <div class="feature" data-l="zh"><h3>已有的订阅</h3><p>登录后即可使用你已经购买的编程订阅。</p></div>
         <div class="feature" data-l="en"><h3>Many providers, one switch</h3><p>Keep several saved provider configurations and switch between them with <code>gbx use</code>.</p></div>
-        <div class="feature" data-l="zh"><h3>多个服务，一键切换</h3><p>保存多套 provider 配置，用 <code>gbx use</code> 随时切换。</p></div>
+        <div class="feature" data-l="zh"><h3>多个服务，一键切换</h3><p>保存多套模型服务配置，用 <code>gbx use</code> 随时切换。</p></div>
         <div class="feature" data-l="en"><h3>In your browser, locally</h3><p>Run Grok Build sessions in your local browser with <code>gbx serve</code>.</p></div>
         <div class="feature" data-l="zh"><h3>本地浏览器里使用</h3><p>用 <code>gbx serve</code> 在本地浏览器中运行 Grok Build 会话。</p></div>
         <div class="feature" data-l="en"><h3>Runs entirely on your computer</h3><p>Its developers run no servers, collect no data and have no user accounts. The full source code is public under the MIT License.</p></div>
@@ -240,18 +240,18 @@
         </div>
         <pre class="term" aria-label="Example output of gbx version"><span class="dim">$</span> gbx version
 gbx version <span class="ok">vX.Y.Z</span>
-Grok Build 1.0.45 <span class="dim">(open source, built from</span>
+Grok Build 1.0.45 <span class="dim">(<span data-l="en">open source, built from</span><span data-l="zh">开源，编译自</span></span>
 <span class="dim">  xai-org/grok-build@2bdd1d6a6369)</span>
-  installed: ~/.gbx/grok/rev-2bdd1d6a6369/grok
+  <span data-l="en">installed</span><span data-l="zh">已安装</span>: ~/.gbx/grok/rev-2bdd1d6a6369/grok
 
-<span class="dim">$</span> gbx set   <span class="dim"># add a model provider</span>
-<span class="dim">$</span> gbx       <span class="dim"># launch with the selected provider</span></pre>
+<span class="dim">$</span> gbx set   <span class="dim"># <span data-l="en">add a model provider</span><span data-l="zh">添加模型服务</span></span>
+<span class="dim">$</span> gbx       <span class="dim"># <span data-l="en">launch with the selected provider</span><span data-l="zh">用当前选中的服务启动</span></span></pre>
       </div>
     </div>
   </section>
 
   <section id="google">
-    <div class="wrap narrow prose">
+    <div class="wrap narrow prose" data-l="en">
       <h2>How gbx uses Google user data</h2>
       <p>gbx uses Google for one optional feature: <strong>syncing gbx's own settings between your computers</strong>. When you run <code>gbx cloud login</code> and choose Google Drive, gbx opens Google's sign-in page in your browser and asks for one permission:</p>
       <table>
@@ -267,6 +267,22 @@ Grok Build 1.0.45 <span class="dim">(open source, built from</span>
       </ul>
       <p>gbx's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
     </div>
+    <div class="wrap narrow prose" data-l="zh">
+      <h2>gbx 如何使用 Google 用户数据</h2>
+      <p>gbx 只在一个可选功能中使用 Google：<strong>在你自己的多台电脑之间同步 gbx 自身的设置</strong>。当你运行 <code>gbx cloud login</code> 并选择 Google Drive 时，gbx 会在浏览器中打开 Google 登录页，并只申请一项权限：</p>
+      <table>
+        <tr><th>权限范围</th><th>gbx 为什么需要</th></tr>
+        <tr><td><code>https://www.googleapis.com/auth/drive.appdata</code></td><td>在你 Google Drive 中 gbx 专属的应用数据文件夹里保存一个加密文件 <code>gbx-sync.bundle</code>，并在你的其他电脑上读取它。</td></tr>
+      </table>
+      <ul>
+        <li>该文件只包含你的 gbx 配置（模型服务设置与令牌），使用 AES-256-GCM 加密。</li>
+        <li>gbx 无法查看、打开或修改你 Drive 中的任何其他文件，也不会请求你的姓名、邮箱或个人资料。</li>
+        <li>Google 用户数据不会发送给 gbx 开发者、任何 AI 模型或其他任何人，也绝不用于广告或训练 AI / 机器学习模型。</li>
+        <li>gbx 不会使用 Google API 生成或处理图片，也绝不用于生成 AI 非自愿亲密影像（NCII）或任何其他色情内容。</li>
+        <li>用 <code>gbx cloud logout --delete-remote --yes</code> 删除已同步的数据；用 <code>gbx cloud logout --revoke</code> 或在 <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> 撤销授权。</li>
+      </ul>
+      <p>gbx 对从 Google API 获得的信息的使用与转移，遵守 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API 服务用户数据政策</a>，包括其中的“有限使用”要求。详情见<a href="privacy.html">隐私政策</a>。</p>
+    </div>
   </section>
 
   <section>
@@ -278,14 +294,6 @@ Grok Build 1.0.45 <span class="dim">(open source, built from</span>
         <li><a href="terms.html" data-l="en">Terms of Service</a><a href="terms.html" data-l="zh">服务条款</a></li>
         <li><a href="https://github.com/acpldev/gbx/issues" data-l="en">Contact and support</a><a href="https://github.com/acpldev/gbx/issues" data-l="zh">联系与支持</a></li>
       </ul>
-    </div>
-  </section>
-
-  <section id="zh">
-    <div class="wrap narrow prose">
-      <h2>中文</h2>
-      <p><strong>gbx</strong> 是一款免费、开源的独立第三方开发者命令行工具（与 xAI、OpenAI 或 Google 无隶属关系），用来为编程助手 Grok Build 和 Codex 接入你选择的模型服务（OpenAI 兼容 API 与网关，或你已有的编程订阅）。gbx 只处理文本与源代码，不生成或处理图片、视频、音频。它完全在你的电脑上运行，开发者没有服务器、不收集数据，也没有账号体系。阅读本页、下载和使用 gbx 都不需要登录。</p>
-      <p>Google 登录是可选功能，只用于在你自己的多台电脑之间同步 gbx 配置。运行 <code>gbx cloud login</code> 时，gbx 只申请 <code>drive.appdata</code> 权限，在应用专属数据文件夹中保存一个 AES-256-GCM 加密文件 <code>gbx-sync.bundle</code>；它无法访问你 Drive 中的其他文件，也不读取姓名、邮箱。Google 用户数据不会发送给 gbx 开发者、任何 AI 模型或第三方，不用于广告或训练 AI 模型，也绝不用于生成图片或 AI 非自愿亲密影像（NCII）。详见<a href="privacy.html">隐私政策</a>与<a href="terms.html">服务条款</a>。</p>
     </div>
   </section>
 </main>
