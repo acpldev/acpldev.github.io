@@ -3,82 +3,359 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gbx</title>
+<title>gbx — connect Grok Build and Codex to the model provider you choose</title>
 <meta name="description" content="gbx is a free, open-source command-line tool that connects the Grok Build and Codex coding assistants to the model provider of their choice. It can sync its own settings between your computers through Google Drive.">
+<link rel="canonical" href="https://acpldev.github.io/">
+<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101412" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gbx — bring your own model provider to Grok Build and Codex">
+<meta property="og:description" content="Free, open-source command-line tool. One command to install, local-only proxy, no accounts.">
+<meta property="og:url" content="https://acpldev.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141a17'/%3E%3Cpath d='M18 22l12 10-12 10' fill='none' stroke='%2358d6b0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36 44h12' stroke='%23f4f1ea' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"gbx","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","description":"A free, open-source command-line tool that connects the Grok Build and Codex coding assistants to the model provider of your choice.","license":"https://opensource.org/licenses/MIT","url":"https://acpldev.github.io/","codeRepository":"https://github.com/acpldev/gbx","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 <style>
-  :root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --link: #0969da; --box: #f6f8fa; --line: #d1d9e0; }
-  @media (prefers-color-scheme: dark) { :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --link: #4493f8; --box: #151b23; --line: #3d444d; } }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px; }
-  h1 { font-size: 2.4em; margin: 16px 0 4px; }
-  h2 { margin-top: 40px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
-  .tagline { color: var(--muted); font-size: 1.15em; margin: 0 0 24px; }
-  a { color: var(--link); }
-  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
-  pre { background: var(--box); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; overflow-x: auto; }
-  .note { background: var(--box); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; }
-  table { border-collapse: collapse; width: 100%; }
-  th, td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: 6px 10px; }
-  td code { word-break: break-all; }
-  nav a { margin-right: 16px; display: inline-block; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 0.9em; }
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f1ea;
+    --bg-2: #ebe7dd;
+    --surface: #fbfaf6;
+    --fg: #17201b;
+    --muted: #5b6760;
+    --line: #d9d4c7;
+    --accent: #0f7a5c;
+    --accent-fg: #ffffff;
+    --accent-soft: #dcefe7;
+    --link: #0b6b9a;
+    --term-bg: #121815;
+    --term-fg: #dfe9e3;
+    --term-dim: #8a9a92;
+    --term-ok: #58d6b0;
+    --shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 1px 2px rgba(23,32,27,.06), 0 12px 32px -12px rgba(23,32,27,.18);
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101412;
+      --bg-2: #161c19;
+      --surface: #171e1b;
+      --fg: #e7efe9;
+      --muted: #9aa8a0;
+      --line: #28322d;
+      --accent: #58d6b0;
+      --accent-fg: #07201a;
+      --accent-soft: #14291f;
+      --link: #6cb8e6;
+      --term-bg: #0a0e0c;
+      --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 12px 32px -12px rgba(0,0,0,.6);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0; color: var(--fg); font: 16px/1.65 var(--sans);
+    background:
+      radial-gradient(1200px 500px at 50% -120px, var(--bg-2), transparent 70%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  code { font-family: var(--mono); font-size: .9em; background: var(--bg-2); border: 1px solid var(--line); border-radius: 5px; padding: .08em .38em; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .narrow > * { max-width: 760px; }
+
+  /* header */
+  .topbar { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(1.4) blur(12px); background: color-mix(in srgb, var(--bg) 82%, transparent); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; gap: 20px; height: 56px; }
+  .brand { font: 700 1.1rem var(--mono); letter-spacing: -.02em; color: var(--fg); text-decoration: none; }
+  .brand b { color: var(--accent); font-weight: 700; }
+  .topbar nav { display: flex; gap: 4px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+  .topbar nav a { color: var(--muted); text-decoration: none; font-size: .92rem; padding: 6px 10px; border-radius: 8px; }
+  .topbar nav a:hover { color: var(--fg); background: var(--bg-2); }
+  .lang { font: inherit; font-size: .85rem; cursor: pointer; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; margin-left: 6px; }
+  .lang:hover { border-color: var(--muted); }
+
+  /* hero */
+  .hero { padding: 72px 0 40px; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 18px; font-weight: 750; }
+  h1 .mono { font-family: var(--mono); letter-spacing: -.06em; }
+  .tagline { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--muted); max-width: 40em; margin: 0 0 32px; }
+  .tagline strong { color: var(--fg); font-weight: 600; }
+
+  /* install */
+  .install { max-width: 720px; border-radius: 14px; background: var(--term-bg); color: var(--term-fg); box-shadow: var(--shadow); border: 1px solid #000; overflow: hidden; }
+  @media (prefers-color-scheme: dark) { .install { border-color: var(--line); } }
+  .tabs { display: flex; gap: 2px; padding: 8px 8px 0; background: #0d1210; border-bottom: 1px solid #202a25; }
+  .tab { font: 500 .85rem var(--sans); color: var(--term-dim); background: none; border: 0; padding: 8px 14px; border-radius: 8px 8px 0 0; cursor: pointer; }
+  .tab:hover { color: var(--term-fg); }
+  .tab[aria-selected="true"] { color: var(--term-fg); background: var(--term-bg); box-shadow: inset 0 -2px 0 var(--term-ok); }
+  .panel { display: flex; align-items: center; gap: 12px; padding: 18px 16px 18px 20px; }
+  .js .panel[hidden] { display: none; }
+  .panel pre { flex: 1; margin: 0; overflow-x: auto; font: 500 .95rem/1.5 var(--mono); white-space: pre; scrollbar-width: thin; }
+  .prompt { color: var(--term-ok); user-select: none; }
+  .copy { flex: none; font: 500 .8rem var(--sans); color: var(--term-fg); background: #1c2622; border: 1px solid #2b3832; border-radius: 8px; padding: 7px 12px; cursor: pointer; transition: background .15s, transform .1s; }
+  .copy:hover { background: #26332d; }
+  .copy:active { transform: scale(.96); }
+  .copy.done { color: var(--term-ok); }
+  .install-foot { padding: 10px 20px 14px; font-size: .85rem; color: var(--term-dim); border-top: 1px solid #202a25; }
+  .install-foot code { background: #1a221e; border-color: #2b3832; color: var(--term-fg); }
+  .hero-links { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: .95rem; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line); color: var(--fg); background: var(--surface); box-shadow: var(--shadow); transition: transform .12s, border-color .15s; }
+  .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+  .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: transparent; }
+
+  /* sections */
+  section { padding: 56px 0 8px; }
+  h2 { font-size: 1.75rem; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 8px; }
+  .lede { color: var(--muted); margin: 0 0 28px; max-width: 42em; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); }
+  .feature h3 { margin: 0 0 6px; font-size: 1.05rem; letter-spacing: -.01em; }
+  .feature p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .term { background: var(--term-bg); color: var(--term-fg); border-radius: 14px; border: 1px solid #000; padding: 18px 22px; font: .88rem/1.65 var(--mono); overflow-x: auto; box-shadow: var(--shadow); margin: 0; }
+  @media (prefers-color-scheme: dark) { .term { border-color: var(--line); } }
+  .term .dim { color: var(--term-dim); }
+  .term .ok { color: var(--term-ok); }
+  .split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: center; }
+  @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+  .note { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; box-shadow: var(--shadow); font-size: .95rem; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; }
+  th { background: var(--bg-2); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  td code { overflow-wrap: anywhere; }
+  @media (min-width: 641px) { td:first-child code { white-space: nowrap; } }
+  .prose ul { padding-left: 1.2em; }
+  .prose li { margin: .45em 0; }
+  .links { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+  .links a { display: block; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-weight: 500; transition: border-color .15s, transform .12s; }
+  .links a:hover { border-color: var(--muted); transform: translateY(-1px); }
+  footer { margin-top: 72px; padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+
+  /* language switching: both languages stay in the DOM; JS only hides one */
+  .js [data-lang]:not([data-lang="show"]) { display: none; }
+
+  @media (max-width: 640px) {
+    .topbar nav a.hide-sm { display: none; }
+    .hero { padding-top: 40px; }
+    .panel { flex-direction: column; align-items: stretch; }
+    .copy { align-self: flex-end; }
+    .panel pre { white-space: pre-wrap; word-break: break-all; font-size: .82rem; }
+    .term { font-size: .78rem; white-space: pre-wrap; word-break: break-word; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
+<script>
+  document.documentElement.classList.add('js');
+</script>
 </head>
 <body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="gbx home">gb<b>x</b></a>
+    <nav aria-label="Primary">
+      <a href="#install" data-i="install">Install</a>
+      <a href="#features" class="hide-sm" data-i="features">Features</a>
+      <a href="#google" class="hide-sm" data-i="google">Google data</a>
+      <a href="privacy.html" data-i="privacy">Privacy</a>
+      <a href="terms.html" class="hide-sm" data-i="terms">Terms</a>
+      <a href="https://github.com/acpldev/gbx">GitHub</a>
+      <button class="lang" id="lang" type="button" aria-label="Switch language">中文</button>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <nav><a href="#about">About</a><a href="#google">Google data</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="#zh">中文</a></nav>
+  <div class="wrap hero">
+    <h1><span class="mono">gbx</span><br><span data-l="en">Bring your own model provider.</span><span data-l="zh">用你自己的模型服务。</span></h1>
+    <p class="tagline" data-l="en"><strong>A free, open-source command-line tool for software developers</strong> that connects the Grok Build and Codex coding assistants to the model provider of your choice.</p>
+    <p class="tagline" data-l="zh"><strong>一款免费、开源的开发者命令行工具</strong>，为编程助手 Grok Build 和 Codex 接入你选择的模型服务。</p>
 
-  <h1>gbx</h1>
-  <p class="tagline">A free, open-source command-line tool for software developers that connects the Grok Build and Codex coding assistants to the model provider of your choice.</p>
+    <div class="install" id="install">
+      <div class="tabs" role="tablist" aria-label="Install method">
+        <button class="tab" role="tab" id="t-unix" aria-controls="p-unix" aria-selected="true">macOS / Linux</button>
+        <button class="tab" role="tab" id="t-win" aria-controls="p-win" aria-selected="false">Windows</button>
+        <button class="tab" role="tab" id="t-go" aria-controls="p-go" aria-selected="false">Go</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p-unix" aria-labelledby="t-unix">
+        <pre><span class="prompt">$ </span><span class="cmd">curl -fsSL https://acpldev.github.io/install.sh | bash</span></pre>
+        <button class="copy" type="button">Copy</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p-win" aria-labelledby="t-win" hidden>
+        <pre><span class="prompt">PS&gt; </span><span class="cmd">irm https://acpldev.github.io/install.ps1 | iex</span></pre>
+        <button class="copy" type="button">Copy</button>
+      </div>
+      <div class="panel" role="tabpanel" id="p-go" aria-labelledby="t-go" hidden>
+        <pre><span class="prompt">$ </span><span class="cmd">go install github.com/acpldev/gbx@latest</span></pre>
+        <button class="copy" type="button">Copy</button>
+      </div>
+      <div class="install-foot" data-l="en">Run the same command again to upgrade. The installer verifies the release checksum. Set <code>GBX_VERSION</code> to pin a version or <code>GBX_INSTALL_DIR</code> to choose the directory.</div>
+      <div class="install-foot" data-l="zh">再次运行同一条命令即可升级，安装脚本会校验发布包的校验和。用 <code>GBX_VERSION</code> 指定版本，用 <code>GBX_INSTALL_DIR</code> 指定安装目录。</div>
+    </div>
 
-  <p class="note">This is the official home page of the application <strong>gbx</strong>, the name shown on its Google sign-in screen. You do not need an account or a sign-in to read this page, download gbx or use it. Signing in with Google is optional and only turns on settings sync (see <a href="#google">below</a>).</p>
+    <div class="hero-links">
+      <a class="btn primary" href="https://github.com/acpldev/gbx/releases" data-i="releases">Download releases</a>
+      <a class="btn" href="https://github.com/acpldev/gbx" data-i="source">Source on GitHub</a>
+    </div>
+  </div>
 
-  <h2 id="about">What gbx does</h2>
-  <p><a href="https://x.ai/cli">Grok Build</a> is a coding assistant that runs in a terminal and helps developers read, edit and test source code. gbx starts Grok Build for you, adds models to the Codex model picker, and connects them to the model service you choose:</p>
-  <ul>
-    <li>OpenAI-compatible APIs and gateways, with your own API key, by translating requests on your computer through a local proxy bound to <code>127.0.0.1</code>;</li>
-    <li>coding subscriptions you already have, after you sign in to them.</li>
-  </ul>
-  <p>gbx keeps several saved provider configurations, switches between them, and can run Grok Build sessions in your local browser with <code>gbx serve</code>.</p>
-  <p>gbx is a tool for writing software. It works only with text and source code. It does not create, edit or process images, video or audio.</p>
-  <p>gbx runs entirely on your own computer. Its developers run no servers, collect no data and have no user accounts. The full source code is public under the MIT License.</p>
+  <div class="wrap narrow">
+    <p class="note" data-l="en">This is the official home page of the application <strong>gbx</strong>, the name shown on its Google sign-in screen. You do not need an account or a sign-in to read this page, download gbx or use it. Signing in with Google is optional and only turns on settings sync (see <a href="#google">below</a>).</p>
+    <p class="note" data-l="zh">这是应用 <strong>gbx</strong>（其 Google 登录页面上显示的名称）的官方主页。阅读本页、下载和使用 gbx 都不需要账号或登录。Google 登录是可选功能，只用于同步设置（见<a href="#google">下文</a>）。</p>
+  </div>
 
-  <h2>Install</h2>
-<pre>curl -fsSL https://acpldev.github.io/install.sh | bash     # macOS / Linux
-irm https://acpldev.github.io/install.ps1 | iex             # Windows (PowerShell)
-gbx set                               # add a model provider
-gbx                                   # launch with the selected provider</pre>
-  <p>Re-run the same command to upgrade. The installer verifies the release checksum; set <code>GBX_VERSION</code> to pin a version or <code>GBX_INSTALL_DIR</code> to choose the directory. Prefer Go? <code>go install github.com/acpldev/gbx@latest</code>.</p>
-  <p>Prebuilt release binaries, documentation and release notes: <a href="https://github.com/acpldev/gbx">github.com/acpldev/gbx</a>.</p>
+  <section id="features">
+    <div class="wrap">
+      <h2 data-l="en">What gbx does</h2><h2 data-l="zh">gbx 做什么</h2>
+      <p class="lede" data-l="en"><a href="https://x.ai/cli">Grok Build</a> is a coding assistant that runs in a terminal and helps developers read, edit and test source code. gbx starts Grok Build for you, adds models to the Codex model picker, and connects them to the model service you choose.</p>
+      <p class="lede" data-l="zh"><a href="https://x.ai/cli">Grok Build</a> 是运行在终端里、帮助开发者阅读、修改和测试源代码的编程助手。gbx 替你启动 Grok Build，把模型加入 Codex 的模型选择器，并连接到你选择的模型服务。</p>
 
-  <h2 id="google">How gbx uses Google user data</h2>
-  <p>gbx uses Google for one optional feature: <strong>syncing gbx's own settings between your computers</strong>. When you run <code>gbx cloud login</code> and choose Google Drive, gbx opens Google's sign-in page in your browser and asks for one permission:</p>
-  <table>
-    <tr><th>Scope</th><th>Why gbx needs it</th></tr>
-    <tr><td><code>https://www.googleapis.com/auth/drive.appdata</code></td><td>To store one encrypted file, <code>gbx-sync.bundle</code>, in gbx's private application data folder in your Google Drive, and to read it back on your other computers.</td></tr>
-  </table>
-  <ul>
-    <li>The file contains only your gbx configuration (provider settings and tokens), encrypted with AES-256-GCM.</li>
-    <li>gbx cannot see, open or change any other file in your Drive, and does not request your name, email address or profile.</li>
-    <li>Google user data is not sent to the gbx developers, to any AI model or to anyone else. It is never used for advertising or to train AI or machine-learning models.</li>
-    <li>gbx does not use Google APIs to generate or process images, and never for AI-generated non-consensual intimate imagery (NCII) or any other sexual content.</li>
-    <li>Delete the synced data with <code>gbx cloud logout --delete-remote --yes</code>. Revoke access with <code>gbx cloud logout --revoke</code> or at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
-  </ul>
-  <p>gbx's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+      <div class="features">
+        <div class="feature" data-l="en"><h3>Your API, your key</h3><p>OpenAI-compatible APIs and gateways with your own API key, translated on your computer by a local proxy bound to <code>127.0.0.1</code>.</p></div>
+        <div class="feature" data-l="zh"><h3>你的 API，你的密钥</h3><p>支持 OpenAI 兼容 API 与网关，使用你自己的密钥，由绑定在 <code>127.0.0.1</code> 的本地代理在你的电脑上完成协议转换。</p></div>
+        <div class="feature" data-l="en"><h3>Subscriptions you already have</h3><p>Use coding subscriptions you already pay for, after you sign in to them.</p></div>
+        <div class="feature" data-l="zh"><h3>已有的订阅</h3><p>登录后即可使用你已经购买的编程订阅。</p></div>
+        <div class="feature" data-l="en"><h3>Many providers, one switch</h3><p>Keep several saved provider configurations and switch between them with <code>gbx use</code>.</p></div>
+        <div class="feature" data-l="zh"><h3>多个服务，一键切换</h3><p>保存多套 provider 配置，用 <code>gbx use</code> 随时切换。</p></div>
+        <div class="feature" data-l="en"><h3>In your browser, locally</h3><p>Run Grok Build sessions in your local browser with <code>gbx serve</code>.</p></div>
+        <div class="feature" data-l="zh"><h3>本地浏览器里使用</h3><p>用 <code>gbx serve</code> 在本地浏览器中运行 Grok Build 会话。</p></div>
+        <div class="feature" data-l="en"><h3>Runs entirely on your computer</h3><p>Its developers run no servers, collect no data and have no user accounts. The full source code is public under the MIT License.</p></div>
+        <div class="feature" data-l="zh"><h3>完全在你的电脑上运行</h3><p>开发者没有服务器、不收集数据，也没有账号体系。源码以 MIT 许可证完全公开。</p></div>
+        <div class="feature" data-l="en"><h3>Text and source code only</h3><p>gbx is a tool for writing software. It does not create, edit or process images, video or audio.</p></div>
+        <div class="feature" data-l="zh"><h3>只处理文本与源代码</h3><p>gbx 是写软件的工具，不生成、编辑或处理图片、视频、音频。</p></div>
+      </div>
+    </div>
+  </section>
 
-  <h2>Links</h2>
-  <ul>
-    <li><a href="https://github.com/acpldev/gbx">Source code and documentation</a></li>
-    <li><a href="privacy.html">Privacy Policy / 隐私政策</a></li>
-    <li><a href="terms.html">Terms of Service / 服务条款</a></li>
-    <li><a href="https://github.com/acpldev/gbx/issues">Contact and support</a></li>
-  </ul>
+  <section>
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 data-l="en">Open all the way down</h2><h2 data-l="zh">从上到下都是开源的</h2>
+          <p class="lede" data-l="en">gbx pins an open-source Grok Build commit, builds it from source in public CI, and verifies its SHA-256 on first launch. It is only downloaded again when the pinned commit changes, and upstream closed-source auto-updates never replace it.</p>
+          <p class="lede" data-l="zh">gbx 固定一个开源的 Grok Build 提交，在公开 CI 中从源码编译，首次启动时校验 SHA-256；只有固定提交变化才会重新下载，闭源的上游自动更新不会覆盖它。</p>
+        </div>
+        <pre class="term" aria-label="Example output of gbx version"><span class="dim">$</span> gbx version
+gbx version <span class="ok">vX.Y.Z</span>
+Grok Build 1.0.45 <span class="dim">(open source, built from</span>
+<span class="dim">  xai-org/grok-build@2bdd1d6a6369)</span>
+  installed: ~/.gbx/grok/rev-2bdd1d6a6369/grok
 
-  <h2 id="zh">中文</h2>
-  <p><strong>gbx</strong> 是一款免费、开源的独立第三方开发者命令行工具（与 xAI、OpenAI 或 Google 无隶属关系），用来为编程助手 Grok Build 和 Codex 接入你选择的模型服务（OpenAI 兼容 API 与网关，或你已有的编程订阅）。gbx 只处理文本与源代码，不生成或处理图片、视频、音频。它完全在你的电脑上运行，开发者没有服务器、不收集数据，也没有账号体系。阅读本页、下载和使用 gbx 都不需要登录。</p>
-  <p>Google 登录是可选功能，只用于在你自己的多台电脑之间同步 gbx 配置。运行 <code>gbx cloud login</code> 时，gbx 只申请 <code>drive.appdata</code> 权限，在应用专属数据文件夹中保存一个 AES-256-GCM 加密文件 <code>gbx-sync.bundle</code>；它无法访问你 Drive 中的其他文件，也不读取姓名、邮箱。Google 用户数据不会发送给 gbx 开发者、任何 AI 模型或第三方，不用于广告或训练 AI 模型，也绝不用于生成图片或 AI 非自愿亲密影像（NCII）。详见<a href="privacy.html">隐私政策</a>与<a href="terms.html">服务条款</a>。</p>
+<span class="dim">$</span> gbx set   <span class="dim"># add a model provider</span>
+<span class="dim">$</span> gbx       <span class="dim"># launch with the selected provider</span></pre>
+      </div>
+    </div>
+  </section>
 
-  <footer>gbx is independent, unofficial open-source software and is not affiliated with xAI, OpenAI or Google. · MIT License · <a href="https://github.com/acpldev/gbx/issues">Contact</a></footer>
+  <section id="google">
+    <div class="wrap narrow prose">
+      <h2>How gbx uses Google user data</h2>
+      <p>gbx uses Google for one optional feature: <strong>syncing gbx's own settings between your computers</strong>. When you run <code>gbx cloud login</code> and choose Google Drive, gbx opens Google's sign-in page in your browser and asks for one permission:</p>
+      <table>
+        <tr><th>Scope</th><th>Why gbx needs it</th></tr>
+        <tr><td><code>https://www.googleapis.com/auth/drive.appdata</code></td><td>To store one encrypted file, <code>gbx-sync.bundle</code>, in gbx's private application data folder in your Google Drive, and to read it back on your other computers.</td></tr>
+      </table>
+      <ul>
+        <li>The file contains only your gbx configuration (provider settings and tokens), encrypted with AES-256-GCM.</li>
+        <li>gbx cannot see, open or change any other file in your Drive, and does not request your name, email address or profile.</li>
+        <li>Google user data is not sent to the gbx developers, to any AI model or to anyone else. It is never used for advertising or to train AI or machine-learning models.</li>
+        <li>gbx does not use Google APIs to generate or process images, and never for AI-generated non-consensual intimate imagery (NCII) or any other sexual content.</li>
+        <li>Delete the synced data with <code>gbx cloud logout --delete-remote --yes</code>. Revoke access with <code>gbx cloud logout --revoke</code> or at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+      </ul>
+      <p>gbx's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. Full details are in the <a href="privacy.html">Privacy Policy</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2 data-l="en">Links</h2><h2 data-l="zh">链接</h2>
+      <ul class="links">
+        <li><a href="https://github.com/acpldev/gbx" data-l="en">Source code and documentation</a><a href="https://github.com/acpldev/gbx" data-l="zh">源码与文档</a></li>
+        <li><a href="privacy.html" data-l="en">Privacy Policy</a><a href="privacy.html" data-l="zh">隐私政策</a></li>
+        <li><a href="terms.html" data-l="en">Terms of Service</a><a href="terms.html" data-l="zh">服务条款</a></li>
+        <li><a href="https://github.com/acpldev/gbx/issues" data-l="en">Contact and support</a><a href="https://github.com/acpldev/gbx/issues" data-l="zh">联系与支持</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="zh">
+    <div class="wrap narrow prose">
+      <h2>中文</h2>
+      <p><strong>gbx</strong> 是一款免费、开源的独立第三方开发者命令行工具（与 xAI、OpenAI 或 Google 无隶属关系），用来为编程助手 Grok Build 和 Codex 接入你选择的模型服务（OpenAI 兼容 API 与网关，或你已有的编程订阅）。gbx 只处理文本与源代码，不生成或处理图片、视频、音频。它完全在你的电脑上运行，开发者没有服务器、不收集数据，也没有账号体系。阅读本页、下载和使用 gbx 都不需要登录。</p>
+      <p>Google 登录是可选功能，只用于在你自己的多台电脑之间同步 gbx 配置。运行 <code>gbx cloud login</code> 时，gbx 只申请 <code>drive.appdata</code> 权限，在应用专属数据文件夹中保存一个 AES-256-GCM 加密文件 <code>gbx-sync.bundle</code>；它无法访问你 Drive 中的其他文件，也不读取姓名、邮箱。Google 用户数据不会发送给 gbx 开发者、任何 AI 模型或第三方，不用于广告或训练 AI 模型，也绝不用于生成图片或 AI 非自愿亲密影像（NCII）。详见<a href="privacy.html">隐私政策</a>与<a href="terms.html">服务条款</a>。</p>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap"><span data-l="en">gbx is independent, unofficial open-source software and is not affiliated with xAI, OpenAI or Google. · MIT License · <a href="https://github.com/acpldev/gbx/issues">Contact</a></span><span data-l="zh">gbx 是独立的非官方开源软件，与 xAI、OpenAI 或 Google 无隶属关系。· MIT 许可证 · <a href="https://github.com/acpldev/gbx/issues">联系</a></span></div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var I18N = {
+    install: ['Install', '安装'], features: ['Features', '功能'], google: ['Google data', 'Google 数据'],
+    privacy: ['Privacy', '隐私'], terms: ['Terms', '条款'],
+    releases: ['Download releases', '下载发布版'], source: ['Source on GitHub', 'GitHub 源码']
+  };
+  function setLang(lang) {
+    var zh = lang === 'zh';
+    root.lang = zh ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-l]').forEach(function (el) {
+      el.setAttribute('data-lang', el.dataset.l === lang ? 'show' : 'hide');
+    });
+    document.querySelectorAll('[data-i]').forEach(function (el) { el.textContent = I18N[el.dataset.i][zh ? 1 : 0]; });
+    document.getElementById('lang').textContent = zh ? 'English' : '中文';
+    document.querySelectorAll('.copy').forEach(function (b) { b.textContent = zh ? '复制' : 'Copy'; });
+    try { localStorage.setItem('gbx-lang', lang); } catch (e) {}
+  }
+  // Only blocks marked data-l switch; the Google-data section always stays in English.
+  var saved = null; try { saved = localStorage.getItem('gbx-lang'); } catch (e) {}
+  var initial = saved || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  setLang(initial);
+  document.getElementById('lang').addEventListener('click', function () {
+    setLang(root.lang === 'en' ? 'zh' : 'en');
+  });
+
+  // install tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!n) return;
+      var next = tabs[(i + n + tabs.length) % tabs.length];
+      select(next); next.focus(); e.preventDefault();
+    });
+  });
+  // default tab by platform
+  if (/win/i.test(navigator.platform || navigator.userAgent)) select(document.getElementById('t-win')); else select(tabs[0]);
+
+  // copy buttons
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.parentNode.querySelector('.cmd').textContent;
+      var done = function () {
+        var old = btn.textContent; btn.textContent = root.lang === 'en' ? 'Copied' : '已复制'; btn.classList.add('done');
+        setTimeout(function () { btn.textContent = root.lang === 'en' ? 'Copy' : '复制'; btn.classList.remove('done'); }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done);
+      else { var r = document.createRange(); r.selectNodeContents(btn.parentNode.querySelector('.cmd')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+    });
+  });
+})();
+</script>
 </body>
 </html>
