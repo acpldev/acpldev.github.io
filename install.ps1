@@ -35,7 +35,8 @@ if ($env:GBX_INSTALL_DIR) {
   $dir = $env:GBX_INSTALL_DIR
 } else {
   $existing = Get-Command gbx.exe -ErrorAction SilentlyContinue
-  $dir = if ($existing) { Split-Path -Parent $existing.Source } else { Join-Path $env:LOCALAPPDATA 'gbx\bin' }
+  # Never write into an npm-owned node_modules directory.
+  $dir = if ($existing -and $existing.Source -notmatch '[\\/]node_modules[\\/]') { Split-Path -Parent $existing.Source } else { Join-Path $env:LOCALAPPDATA 'gbx\bin' }
 }
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 

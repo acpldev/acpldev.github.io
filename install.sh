@@ -65,13 +65,28 @@ else
   base="https://github.com/${REPO}/releases/latest/download"
 fi
 
-# Pick the install directory: keep updating the gbx the user already runs.
+# Pick the install directory:
+#   1. GBX_INSTALL_DIR if set;
+#   2. the directory of a gbx already on PATH (so re-running upgrades it in
+#      place), unless that copy is owned by a package manager (npm);
+#   3. /usr/local/bin if writable (already on PATH), else ~/.local/bin.
+npm_owned=""
+dir=""
 if [ -n "${GBX_INSTALL_DIR:-}" ]; then
   dir="$GBX_INSTALL_DIR"
 elif existing="$(command -v gbx 2>/dev/null)" && [ -n "$existing" ]; then
-  dir="$(dirname "$(readlink -f "$existing" 2>/dev/null || echo "$existing")")"
-else
-  dir="$HOME/.local/bin"
+  resolved="$(readlink -f "$existing" 2>/dev/null || echo "$existing")"
+  case "$resolved" in
+    */node_modules/*) npm_owned="$resolved" ;;
+    *) dir="$(dirname "$resolved")" ;;
+  esac
+fi
+if [ -z "$dir" ]; then
+  if [ -d /usr/local/bin ] && [ -w /usr/local/bin ]; then
+    dir=/usr/local/bin
+  else
+    dir="$HOME/.local/bin"
+  fi
 fi
 mkdir -p "$dir"
 [ -w "$dir" ] || die "$dir is not writable; set GBX_INSTALL_DIR to a writable directory"
@@ -105,4 +120,10 @@ case ":$PATH:" in
     say "  echo 'export PATH=\"$dir:\$PATH\"' >> ~/.zshrc   # or ~/.bashrc"
     ;;
 esac
+if [ -n "$npm_owned" ]; then
+  say ""
+  say "Found an npm-installed gbx at $npm_owned; it was left untouched."
+  say "Remove it so it does not shadow this install:"
+  say "  npm uninstall -g @grokbuildx/gbx"
+fi
 say "Run 'gbx --help' to get started."
