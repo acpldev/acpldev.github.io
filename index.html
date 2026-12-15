@@ -192,8 +192,8 @@
         <pre><span class="prompt">$ </span><span class="cmd">go install github.com/acpldev/gbx@latest</span></pre>
         <button class="copy" type="button">Copy</button>
       </div>
-      <div class="install-foot" data-l="en">Run the same command again to upgrade. The installer verifies the release checksum. Set <code>GBX_VERSION</code> to pin a version or <code>GBX_INSTALL_DIR</code> to choose the directory.</div>
-      <div class="install-foot" data-l="zh">再次运行同一条命令即可升级，安装脚本会校验发布包的校验和。用 <code>GBX_VERSION</code> 指定版本，用 <code>GBX_INSTALL_DIR</code> 指定安装目录。</div>
+      <div class="install-foot" data-l="en">Run the same command again (or <code>gbx update</code>) to upgrade. The installer verifies <code>SHA256SUMS</code> and configures <code>PATH</code> automatically. Set <code>GBX_VERSION</code> to pin a version, <code>GBX_INSTALL_DIR</code> to choose the directory, or <code>GBX_NO_MODIFY_PATH=1</code> to leave shell profiles untouched.</div>
+      <div class="install-foot" data-l="zh">再次运行同一条命令（或执行 <code>gbx update</code>）即可升级。安装脚本会自动校验 <code>SHA256SUMS</code> 并配置 <code>PATH</code>。可用 <code>GBX_VERSION</code> 指定版本、<code>GBX_INSTALL_DIR</code> 指定安装目录，或设 <code>GBX_NO_MODIFY_PATH=1</code> 跳过修改 shell 配置。</div>
     </div>
 
     <div class="hero-links">
@@ -216,8 +216,8 @@
       <div class="features">
         <div class="feature" data-l="en"><h3>Your API, your key</h3><p>OpenAI-compatible APIs and gateways with your own API key, translated on your computer by a local proxy bound to <code>127.0.0.1</code>.</p></div>
         <div class="feature" data-l="zh"><h3>你的 API，你的密钥</h3><p>支持 OpenAI 兼容 API 与网关，使用你自己的密钥，由绑定在 <code>127.0.0.1</code> 的本地代理在你的电脑上完成协议转换。</p></div>
-        <div class="feature" data-l="en"><h3>Subscriptions you already have</h3><p>Use coding subscriptions you already pay for, after you sign in to them.</p></div>
-        <div class="feature" data-l="zh"><h3>已有的订阅</h3><p>登录后即可使用你已经购买的编程订阅。</p></div>
+        <div class="feature" data-l="en"><h3>Official Sign in with ChatGPT</h3><p>Connect an eligible ChatGPT Plus or Pro plan through OpenAI's official open-source OAuth flow (<code>gbx oauth gpt</code>), alongside your own API keys.</p></div>
+        <div class="feature" data-l="zh"><h3>官方 Sign in with ChatGPT</h3><p>通过 OpenAI 官方开源 OAuth 流程接入有效的 ChatGPT Plus / Pro 订阅（<code>gbx oauth gpt</code>），也支持任意 API Key 服务。</p></div>
         <div class="feature" data-l="en"><h3>Many providers, one switch</h3><p>Keep several saved provider configurations and switch between them with <code>gbx use</code>.</p></div>
         <div class="feature" data-l="zh"><h3>多个服务，一键切换</h3><p>保存多套模型服务配置，用 <code>gbx use</code> 随时切换。</p></div>
         <div class="feature" data-l="en"><h3>In your browser, locally</h3><p>Run Grok Build sessions in your local browser with <code>gbx serve</code>.</p></div>
