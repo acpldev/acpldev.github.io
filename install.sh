@@ -6,7 +6,7 @@
 # Re-running it upgrades an existing install in place.
 #
 # Environment:
-#   GBX_VERSION         Release to install (e.g. 1.0.0-15 or v1.0.0-15). Default: latest.
+#   GBX_VERSION         Release to install (e.g. 1.0.0-17 or v1.0.0-17). Default: latest.
 #   GBX_INSTALL_DIR     Where to put the binary. Default: the directory of an existing
 #                       `gbx` on PATH (unless npm-owned), /usr/local/bin when run as root,
 #                       else ~/.local/bin.

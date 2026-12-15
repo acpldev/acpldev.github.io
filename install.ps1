@@ -5,7 +5,7 @@
 # Re-running it upgrades an existing install in place.
 #
 # Environment:
-#   GBX_VERSION         Release to install (e.g. 1.0.0-15). Default: latest.
+#   GBX_VERSION         Release to install (e.g. 1.0.0-17). Default: latest.
 #   GBX_INSTALL_DIR     Install directory. Default: directory of an existing gbx.exe on
 #                       PATH (unless npm-owned), else %LOCALAPPDATA%\gbx\bin.
 #   GBX_NO_MODIFY_PATH  Set to 1 to skip adding the install directory to your user PATH.
