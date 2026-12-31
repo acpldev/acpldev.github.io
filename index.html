@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>acpldev</title>
-<meta name="description" content="gbx is a free, open-source command-line tool that connects the Grok Build and Codex coding assistants to the model provider of their choice. It can sync its own settings between your computers through Google Drive.">
+<meta name="description" content="gbx is a free, open-source launcher and local protocol proxy for the open-source Grok Build runtime (gbx-runtime-gb), spanning terminal CLI, browser WebUI, IDE ACP, and MCP. It can optionally sync its own settings between your computers through Google Drive.">
 <link rel="canonical" href="https://acpldev.github.io/">
 <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101412" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="acpldev">
-<meta property="og:description" content="Free, open-source command-line tool. One command to install, local-only proxy, no accounts.">
+<meta property="og:description" content="Free, open-source launcher and local proxy for open-source Grok Build (gbx-runtime-gb). One command to install, local-only proxy, no accounts.">
 <meta property="og:url" content="https://acpldev.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141a17'/%3E%3Cpath d='M18 22l12 10-12 10' fill='none' stroke='%2358d6b0' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M36 44h12' stroke='%23f4f1ea' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"gbx","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","description":"A free, open-source command-line tool that connects the Grok Build and Codex coding assistants to the model provider of your choice.","license":"https://opensource.org/licenses/MIT","url":"https://acpldev.github.io/","codeRepository":"https://github.com/acpldev/gbx","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"gbx","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","description":"A free, open-source launcher and local protocol proxy that connects the open-source Grok Build coding assistant runtime (gbx-runtime-gb) to the model provider of your choice.","license":"https://opensource.org/licenses/MIT","url":"https://acpldev.github.io/","codeRepository":"https://github.com/acpldev/gbx","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
 <style>
   :root {
@@ -159,6 +159,7 @@
     <nav aria-label="Primary">
       <a href="#install" data-i="install">Install</a>
       <a href="#features" class="hide-sm" data-i="features">Features</a>
+      <a href="#commands" class="hide-sm" data-i="commands">Commands</a>
       <a href="#google" class="hide-sm" data-i="google">Google data</a>
       <a href="privacy.html" data-i="privacy">Privacy</a>
       <a href="terms.html" class="hide-sm" data-i="terms">Terms</a>
@@ -171,8 +172,8 @@
 <main>
   <div class="wrap hero">
     <h1><span class="mono">gbx</span><br><span data-l="en">Bring your own model provider.</span><span data-l="zh">用你自己的模型服务。</span></h1>
-    <p class="tagline" data-l="en"><strong>A free, open-source command-line tool for software developers</strong> that connects the Grok Build and Codex coding assistants to the model provider of your choice.</p>
-    <p class="tagline" data-l="zh"><strong>一款免费、开源的开发者命令行工具</strong>，为编程助手 Grok Build 和 Codex 接入你选择的模型服务。</p>
+    <p class="tagline" data-l="en"><strong>A free, open-source launcher and local provider proxy</strong> for the customized open-source Grok Build runtime (<a href="https://github.com/haiboyuwen/gbx-runtime-gb">gbx-runtime-gb</a>) — spanning terminal CLI, browser WebUI, IDE ACP, and MCP.</p>
+    <p class="tagline" data-l="zh"><strong>一款免费、开源的启动器与本地协议代理</strong>，面向深度定制的开源 Grok Build 运行时（<a href="https://github.com/haiboyuwen/gbx-runtime-gb">gbx-runtime-gb</a>），覆盖终端 CLI、浏览器 WebUI、IDE ACP 与 MCP。</p>
 
     <div class="install" id="install">
       <div class="tabs" role="tablist" aria-label="Install method">
@@ -210,22 +211,28 @@
   <section id="features">
     <div class="wrap">
       <h2 data-l="en">What gbx does</h2><h2 data-l="zh">gbx 做什么</h2>
-      <p class="lede" data-l="en"><a href="https://x.ai/cli">Grok Build</a> is a coding assistant that runs in a terminal and helps developers read, edit and test source code. gbx starts Grok Build for you, adds models to the Codex model picker, and connects them to the model service you choose.</p>
-      <p class="lede" data-l="zh"><a href="https://x.ai/cli">Grok Build</a> 是运行在终端里、帮助开发者阅读、修改和测试源代码的编程助手。gbx 替你启动 Grok Build，把模型加入 Codex 的模型选择器，并连接到你选择的模型服务。</p>
+      <p class="lede" data-l="en">gbx launches our customized open-source <a href="https://github.com/haiboyuwen/gbx-runtime-gb">gbx-runtime-gb</a> (forked from open-source <a href="https://github.com/xai-org/grok-build">xai-org/grok-build</a>) across your terminal, local browser (<code>gbx serve</code>), IDE (<code>gbx acp</code>), and MCP hosts — connected to the model provider you choose through a loopback <code>127.0.0.1</code> proxy.</p>
+      <p class="lede" data-l="zh">gbx 驱动深度定制的开源运行时 <a href="https://github.com/haiboyuwen/gbx-runtime-gb">gbx-runtime-gb</a>（fork 自开源 <a href="https://github.com/xai-org/grok-build">xai-org/grok-build</a>），在终端、本地浏览器（<code>gbx serve</code>）、IDE（<code>gbx acp</code>）与 MCP 宿主中通过 <code>127.0.0.1</code> 回环代理接入你选择的模型服务。</p>
 
       <div class="features">
-        <div class="feature" data-l="en"><h3>Your API, your key</h3><p>OpenAI-compatible APIs and gateways with your own API key, translated on your computer by a local proxy bound to <code>127.0.0.1</code>.</p></div>
-        <div class="feature" data-l="zh"><h3>你的 API，你的密钥</h3><p>支持 OpenAI 兼容 API 与网关，使用你自己的密钥，由绑定在 <code>127.0.0.1</code> 的本地代理在你的电脑上完成协议转换。</p></div>
-        <div class="feature" data-l="en"><h3>Official Sign in with ChatGPT</h3><p>Connect an eligible ChatGPT Plus or Pro plan through OpenAI's official open-source OAuth flow (<code>gbx oauth gpt</code>), alongside your own API keys.</p></div>
-        <div class="feature" data-l="zh"><h3>官方 Sign in with ChatGPT</h3><p>通过 OpenAI 官方开源 OAuth 流程接入有效的 ChatGPT Plus / Pro 订阅（<code>gbx oauth gpt</code>），也支持任意 API Key 服务。</p></div>
-        <div class="feature" data-l="en"><h3>Many providers, one switch</h3><p>Keep several saved provider configurations and switch between them with <code>gbx use</code>.</p></div>
-        <div class="feature" data-l="zh"><h3>多个服务，一键切换</h3><p>保存多套模型服务配置，用 <code>gbx use</code> 随时切换。</p></div>
-        <div class="feature" data-l="en"><h3>In your browser, locally</h3><p>Run Grok Build sessions in your local browser with <code>gbx serve</code>.</p></div>
-        <div class="feature" data-l="zh"><h3>本地浏览器里使用</h3><p>用 <code>gbx serve</code> 在本地浏览器中运行 Grok Build 会话。</p></div>
-        <div class="feature" data-l="en"><h3>Runs entirely on your computer</h3><p>Its developers run no servers, collect no data and have no user accounts. The full source code is public under the MIT License.</p></div>
-        <div class="feature" data-l="zh"><h3>完全在你的电脑上运行</h3><p>开发者没有服务器、不收集数据，也没有账号体系。源码以 MIT 许可证完全公开。</p></div>
-        <div class="feature" data-l="en"><h3>Text and source code only</h3><p>gbx is a tool for writing software. It does not create, edit or process images, video or audio.</p></div>
-        <div class="feature" data-l="zh"><h3>只处理文本与源代码</h3><p>gbx 是写软件的工具，不生成、编辑或处理图片、视频、音频。</p></div>
+        <div class="feature" data-l="en"><h3>Your API, your key</h3><p>Configure OpenAI- or Anthropic-compatible APIs and models.dev gateways in <code>gbx set</code> with your own API keys, translated locally on <code>127.0.0.1</code> with ephemeral per-session credentials.</p></div>
+        <div class="feature" data-l="zh"><h3>你的 API，你的密钥</h3><p>用 <code>gbx set</code> 接入 OpenAI / Anthropic 兼容 API 与 models.dev 网关，使用你自己的密钥，由 <code>127.0.0.1</code> 本地代理以会话级临时凭据完成协议转换。</p></div>
+        <div class="feature" data-l="en"><h3>Official Sign in with ChatGPT</h3><p>Connect an eligible ChatGPT Plus or Pro plan through OpenAI's official open-source OAuth flow (<code>gbx oauth gpt</code>), alongside your API-key providers and encrypted sync (<code>gbx cloud</code>).</p></div>
+        <div class="feature" data-l="zh"><h3>官方 Sign in with ChatGPT</h3><p>通过 OpenAI 官方开源 OAuth 流程接入有效的 ChatGPT Plus / Pro 订阅（<code>gbx oauth gpt</code>），与 API Key 服务并存，并支持加密云同步（<code>gbx cloud</code>）。</p></div>
+        <div class="feature" data-l="en"><h3>In-session control plane</h3><p>Hot-switch providers via <code>/provider</code> (with credit multipliers), check live quotas and runtime-native <code>&lt;provider&gt; / &lt;model&gt;</code> token usage in <code>/usage</code>, assign <code>/helper-model</code> roles, toggle <code>/log</code>, and get bilingual <code>zh</code>/<code>en</code> TUI, live retry/cache status, and context-window switch guards.</p></div>
+        <div class="feature" data-l="zh"><h3>会话内实时控制面</h3><p>会话内用 <code>/provider</code> 不中断热切换（支持模型倍率），用 <code>/usage</code> 查看实时额度与运行时原生 <code>&lt;provider&gt; / &lt;模型&gt;</code> 用量，用 <code>/helper-model</code> 按角色分流、<code>/log</code> 开关日志，并内置双语 TUI、实时重试/缓存状态与上下文切换护栏。</p></div>
+        <div class="feature" data-l="en"><h3>Browser WebUI (<code>gbx serve</code>)</h3><p>Run local browser sessions backed by a persistent ACP worker pool, with Git worktrees, project and terminal panels, unified <code>/api/usage</code>, and shared <code>~/.gbx/sessions</code> resumable via <code>gbx --resume</code>.</p></div>
+        <div class="feature" data-l="zh"><h3>本地浏览器 WebUI（<code>gbx serve</code>）</h3><p>基于持久化 ACP Worker 池在本地浏览器运行会话，内置 Git worktree、项目与终端面板、统一 <code>/api/usage</code>，并与终端共享 <code>~/.gbx/sessions</code>，随时用 <code>gbx --resume</code> 续接。</p></div>
+        <div class="feature" data-l="en"><h3>IDE integration (<code>gbx acp</code>)</h3><p>Connect GoLand, Zed, and ACP v1 IDEs with native 4-mode switching (<code>default</code> / <code>auto</code> / <code>plan</code> / <code>bypassPermissions</code>), native provider switching, and zero-restart <code>gbx acp reload</code>.</p></div>
+        <div class="feature" data-l="zh"><h3>IDE 代理接入（<code>gbx acp</code>）</h3><p>以标准 ACP v1 接入 GoLand、Zed 等 IDE，原生广播 4 种权限模式（<code>default</code> / <code>auto</code> / <code>plan</code> / <code>bypassPermissions</code>）与 Provider 切换，支持无重启原地热刷新 <code>gbx acp reload</code>。</p></div>
+        <div class="feature" data-l="en"><h3>Built-in <code>/gbx/mcp</code> &amp; Skills</h3><p>Managed CLI, ACP, and WebUI mount built-in Computer Use on loopback Streamable HTTP <code>/gbx/mcp</code> (macOS/Windows desktop, native CDP Chrome/Safari, Android/iOS), plus standalone <code>gbx mcp-server</code> and bundled <code>gbx skills</code>.</p></div>
+        <div class="feature" data-l="zh"><h3>内置 <code>/gbx/mcp</code> 与平台 Skills</h3><p>托管 CLI、ACP 与 WebUI 通过回环 Streamable HTTP <code>/gbx/mcp</code> 内置 Computer Use（macOS/Windows 桌面、原生 CDP 浏览器、Android/iOS），另提供独立 <code>gbx mcp-server</code> 与内置 <code>gbx skills</code>。</p></div>
+        <div class="feature" data-l="en"><h3>Isolated open-source runtime</h3><p><code>gbx-runtime-gb</code> builds with <code>Distribution::GBX</code> to strip xAI telemetry, billing, login, sharing, and auto-updates, isolates <code>GBX_*</code> env vars and <code>~/.gbx/grok</code>, and never collides with official <code>grok</code>.</p></div>
+        <div class="feature" data-l="zh"><h3>彻底隔离的开源运行时</h3><p><code>gbx-runtime-gb</code> 以 <code>Distribution::GBX</code> 构建，禁用 xAI 遥测、计费、登录、分享与自动更新，隔离全部 <code>GBX_*</code> 环境变量与 <code>~/.gbx/grok</code>，与官方 <code>grok</code> 零冲突。</p></div>
+        <div class="feature" data-l="en"><h3>Runs entirely on your computer</h3><p>Its developers run no servers, collect no data and have no user accounts. Both <code>gbx</code> (MIT) and <code>gbx-runtime-gb</code> (Apache-2.0) are fully open source.</p></div>
+        <div class="feature" data-l="zh"><h3>完全在你的电脑上运行</h3><p>开发者没有服务器、不收集数据，也没有账号体系。<code>gbx</code>（MIT）与 <code>gbx-runtime-gb</code>（Apache-2.0）全部开源可审计。</p></div>
+        <div class="feature" data-l="en"><h3>Text and source code only</h3><p>gbx is a tool for writing software. It does not generate, edit or process images, video or audio, and xAI media and voice commands are stripped in <code>gbx-runtime-gb</code>.</p></div>
+        <div class="feature" data-l="zh"><h3>只处理文本与源代码</h3><p>gbx 是写软件的工具，不生成、编辑或处理图片、视频或音频，<code>gbx-runtime-gb</code> 中亦已移除 xAI 媒体与语音命令。</p></div>
       </div>
     </div>
   </section>
@@ -235,16 +242,55 @@
       <div class="split">
         <div>
           <h2 data-l="en">Open all the way down</h2><h2 data-l="zh">从上到下都是开源的</h2>
-          <p class="lede" data-l="en">gbx pins an open-source Grok Build commit, builds it from source in public CI, and verifies its SHA-256 on first launch. It is only downloaded again when the pinned commit changes, and upstream closed-source auto-updates never replace it.</p>
-          <p class="lede" data-l="zh">gbx 固定一个开源的 Grok Build 提交，在公开 CI 中从源码编译，首次启动时校验 SHA-256；只有固定提交变化才会重新下载，闭源的上游自动更新不会覆盖它。</p>
+          <p class="lede" data-l="en"><code>gbx</code> pins an open-source <a href="https://github.com/haiboyuwen/gbx-runtime-gb">haiboyuwen/gbx-runtime-gb</a> release (<code>v1.0.45-1</code>, forked from open-source <code>xai-org/grok-build</code>), built from source in public CI with <code>Distribution::GBX</code> xAI API isolation and <code>GBX_*</code> env prefix isolation. First launch prints the direct GitHub Release URL with a live download progress bar and verifies SHA-256 into <code>~/.gbx/grok/</code>; upstream closed-source auto-updates never replace it. See the full <a href="https://github.com/haiboyuwen/gbx-runtime-gb#disabled--restricted-upstream-grok-build-features-xai--grok-api-isolation">xAI isolation matrix</a>.</p>
+          <p class="lede" data-l="zh"><code>gbx</code> 固定开源运行时 <a href="https://github.com/haiboyuwen/gbx-runtime-gb">haiboyuwen/gbx-runtime-gb</a>（<code>v1.0.45-1</code>，fork 自开源 <code>xai-org/grok-build</code>），在公开 CI 从源码以 <code>Distribution::GBX</code> 隔离模式编译并全量隔离 <code>GBX_*</code> 环境变量。首次启动直连 GitHub Release 打印实时下载进度条并校验 SHA-256 至 <code>~/.gbx/grok/</code>，闭源上游自动更新绝不会覆盖它。详见完整 <a href="https://github.com/haiboyuwen/gbx-runtime-gb#disabled--restricted-upstream-grok-build-features-xai--grok-api-isolation">xAI 隔离清单</a>。</p>
         </div>
-        <pre class="term" aria-label="Example output of gbx version"><span class="dim">$</span> gbx version
-gbx version <span class="ok">vX.Y.Z</span>
-Grok Build 1.0.45 <span class="dim">(xai-org/grok-build@2bdd1d6a6369)</span>
+        <pre class="term" aria-label="Example output of gbx version and core commands"><span class="dim">$</span> gbx version
+gbx version <span class="ok">v1.0.1-1</span>
+Grok Build 1.0.45-1 <span class="dim">(haiboyuwen/gbx-runtime-gb@115974f831ed)</span>
 
-<span class="dim">$</span> gbx set   <span class="dim"># <span data-l="en">add a model provider</span><span data-l="zh">添加模型服务</span></span>
-<span class="dim">$</span> gbx       <span class="dim"># <span data-l="en">launch with the selected provider</span><span data-l="zh">用当前选中的服务启动</span></span></pre>
+<span class="dim">$</span> gbx set deepseek    <span class="dim"># <span data-l="en">configure a model provider</span><span data-l="zh">配置模型服务</span></span>
+<span class="dim">$</span> gbx                 <span class="dim"># <span data-l="en">launch CLI (/provider, /usage, /helper-model, /log)</span><span data-l="zh">启动终端会话（/provider、/usage、/helper-model、/log）</span></span>
+<span class="dim">$</span> gbx serve           <span class="dim"># <span data-l="en">local browser WebUI</span><span data-l="zh">本地浏览器 WebUI</span></span>
+<span class="dim">$</span> gbx acp --id zed    <span class="dim"># <span data-l="en">IDE ACP v1 proxy</span><span data-l="zh">IDE ACP v1 代理</span></span></pre>
       </div>
+    </div>
+  </section>
+
+  <section id="commands">
+    <div class="wrap narrow" data-l="en">
+      <h2>Commands</h2>
+      <p class="lede">Every subcommand supports <code>--help</code>. Unrecognized arguments pass straight through to <code>gbx-runtime-gb</code>.</p>
+      <table>
+        <tr><th>Command</th><th>Purpose</th></tr>
+        <tr><td><code>gbx [--provider &lt;name&gt;]</code></td><td>Launch <code>gbx-runtime-gb</code> CLI with in-session <code>/provider</code>, <code>/usage</code>, <code>/helper-model</code>, and <code>/log</code></td></tr>
+        <tr><td><code>gbx set [name]</code></td><td>Add or edit a provider in the single-page TUI (cursor editing, Auto Configure, model pool)</td></tr>
+        <tr><td><code>gbx ls [-a]</code> / <code>gbx use &lt;name&gt;</code></td><td>List or switch providers (<code>gbx use default</code> switches back to unmanaged native mode)</td></tr>
+        <tr><td><code>gbx oauth gpt</code></td><td>Official OpenAI Sign in with ChatGPT OAuth (<code>gbx oauth prune</code> cleans unused credentials)</td></tr>
+        <tr><td><code>gbx serve [run|start|status|stop]</code></td><td>Local browser WebUI with persistent ACP worker pool and unified <code>/api/usage</code></td></tr>
+        <tr><td><code>gbx acp [ls|reload|restart|logs]</code></td><td>ACP v1 IDE proxy with native 4 modes, native provider picker, and zero-restart hot reload</td></tr>
+        <tr><td><code>gbx mcp-server [-w &lt;dir&gt;]</code></td><td>Standalone MCP <code>stdio</code> coding tools, desktop/mobile Computer Use, and native CDP browser control</td></tr>
+        <tr><td><code>gbx skills [list|install|remove]</code></td><td>Manage bundled platform Agent Skills (Android, iOS, macOS, Windows, Chrome, Local Coding)</td></tr>
+        <tr><td><code>gbx cloud login|push|pull|logout</code></td><td>AES-256-GCM encrypted config sync via Google Drive or iCloud</td></tr>
+        <tr><td><code>gbx doctor</code> / <code>log</code> / <code>lang</code> / <code>update</code></td><td>Diagnostics (including real model <code>context_window</code>), session logging, <code>zh</code>/<code>en</code> language, self-update</td></tr>
+      </table>
+    </div>
+    <div class="wrap narrow" data-l="zh">
+      <h2>常用命令</h2>
+      <p class="lede">所有子命令均支持 <code>--help</code>；未识别的参数会直接透传给 <code>gbx-runtime-gb</code> 运行时。</p>
+      <table>
+        <tr><th>命令</th><th>作用</th></tr>
+        <tr><td><code>gbx [--provider &lt;name&gt;]</code></td><td>启动 <code>gbx-runtime-gb</code> 终端会话，支持会话内 <code>/provider</code>、<code>/usage</code>、<code>/helper-model</code>、<code>/log</code></td></tr>
+        <tr><td><code>gbx set [name]</code></td><td>单页 TUI 新增或修改 Provider（支持光标移动编辑、Auto Configure、模型池管理）</td></tr>
+        <tr><td><code>gbx ls [-a]</code> / <code>gbx use &lt;name&gt;</code></td><td>列出或切换 Provider（<code>gbx use default</code> 切回未托管的原生模式）</td></tr>
+        <tr><td><code>gbx oauth gpt</code></td><td>OpenAI 官方 Sign in with ChatGPT 登录（<code>gbx oauth prune</code> 清理未使用凭据）</td></tr>
+        <tr><td><code>gbx serve [run|start|status|stop]</code></td><td>本地浏览器 WebUI，内置持久化 ACP Worker 池与统一 <code>/api/usage</code></td></tr>
+        <tr><td><code>gbx acp [ls|reload|restart|logs]</code></td><td>ACP v1 IDE 代理，原生 4 种模式、Provider 切换与无重启原地热刷新</td></tr>
+        <tr><td><code>gbx mcp-server [-w &lt;dir&gt;]</code></td><td>独立 MCP <code>stdio</code> 本地编码、桌面/移动 Computer Use 与零依赖原生 CDP 浏览器控制</td></tr>
+        <tr><td><code>gbx skills [list|install|remove]</code></td><td>管理内置平台 Agent Skills（Android / iOS / macOS / Windows / Chrome / Local Coding）</td></tr>
+        <tr><td><code>gbx cloud login|push|pull|logout</code></td><td>基于 Google Drive 或 iCloud 的 AES-256-GCM 加密配置同步</td></tr>
+        <tr><td><code>gbx doctor</code> / <code>log</code> / <code>lang</code> / <code>update</code></td><td>配置与模型 <code>context_window</code> 体检、代理日志开关、中英文切换与自升级</td></tr>
+      </table>
     </div>
   </section>
 
@@ -288,6 +334,8 @@ Grok Build 1.0.45 <span class="dim">(xai-org/grok-build@2bdd1d6a6369)</span>
       <h2 data-l="en">Links</h2><h2 data-l="zh">链接</h2>
       <ul class="links">
         <li><a href="https://github.com/acpldev/gbx" data-l="en">Source code and documentation</a><a href="https://github.com/acpldev/gbx" data-l="zh">源码与文档</a></li>
+        <li><a href="https://github.com/haiboyuwen/gbx-runtime-gb" data-l="en">Open-source runtime (gbx-runtime-gb)</a><a href="https://github.com/haiboyuwen/gbx-runtime-gb" data-l="zh">开源运行时（gbx-runtime-gb）</a></li>
+        <li><a href="https://github.com/acpldev/gbx/releases" data-l="en">Releases</a><a href="https://github.com/acpldev/gbx/releases" data-l="zh">版本发布</a></li>
         <li><a href="privacy.html" data-l="en">Privacy Policy</a><a href="privacy.html" data-l="zh">隐私政策</a></li>
         <li><a href="terms.html" data-l="en">Terms of Service</a><a href="terms.html" data-l="zh">服务条款</a></li>
         <li><a href="https://github.com/acpldev/gbx/issues" data-l="en">Contact and support</a><a href="https://github.com/acpldev/gbx/issues" data-l="zh">联系与支持</a></li>
@@ -304,7 +352,7 @@ Grok Build 1.0.45 <span class="dim">(xai-org/grok-build@2bdd1d6a6369)</span>
 (function () {
   var root = document.documentElement;
   var I18N = {
-    install: ['Install', '安装'], features: ['Features', '功能'], google: ['Google data', 'Google 数据'],
+    install: ['Install', '安装'], features: ['Features', '功能'], commands: ['Commands', '命令'], google: ['Google data', 'Google 数据'],
     privacy: ['Privacy', '隐私'], terms: ['Terms', '条款'],
     releases: ['Download releases', '下载发布版'], source: ['Source on GitHub', 'GitHub 源码']
   };

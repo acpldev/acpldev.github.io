@@ -18,7 +18,8 @@ stores and shares data, including data from your Google account.
 ### 1. About gbx
 
 gbx is a free, open-source command-line tool for software developers. It
-connects Grok Build and Codex to the model provider you choose. Source code: <https://github.com/acpldev/gbx>.
+connects the open-source Grok Build runtime (gbx-runtime-gb) to the model
+provider you choose. Source code: <https://github.com/acpldev/gbx>.
 
 gbx runs entirely on your own computer. Its developers operate **no servers,
 no user accounts, no analytics and no telemetry**, and do not receive,
@@ -32,8 +33,9 @@ collect or store any of your data.
 | Google OAuth token (only if you turn on Google Drive sync) | `~/.gbx/cloud/` on your computer, owner-only permissions | To read and write gbx's sync file in your Google Drive |
 
 gbx sends network requests only to services you configure (model providers
-you add, Google Drive or iCloud Drive for sync) and to GitHub when you run
-`gbx update`. It contains no analytics, telemetry or advertising.
+you add, Google Drive or iCloud Drive for sync) and to GitHub (to download
+the pinned open-source runtime on first launch or when you run
+`gbx update`). It contains no analytics, telemetry or advertising.
 
 ### 3. Google user data
 
@@ -121,7 +123,7 @@ Questions or requests: <https://github.com/acpldev/gbx/issues>.
 
 ### 1. 关于 gbx
 
-gbx 是一款免费、开源的开发者命令行工具，用来为 Grok Build 和 Codex 接入你选择的模型 provider。源代码：<https://github.com/acpldev/gbx>。
+gbx 是一款免费、开源的开发者命令行工具，用来为开源 Grok Build 运行时（gbx-runtime-gb）接入你选择的模型 provider。源代码：<https://github.com/acpldev/gbx>。
 
 gbx 完全在你自己的电脑上运行。其开发者**没有服务器、没有账号体系、没有分析或遥测**，不会接收、收集或存储你的任何数据。
 
@@ -132,7 +134,7 @@ gbx 完全在你自己的电脑上运行。其开发者**没有服务器、没�
 | 模型 provider 设置、API Key、你所连接服务的 OAuth 令牌 | 你电脑的 `~/.gbx/`，仅所有者可读写（0600） | 将客户端接入你选择的 provider |
 | Google OAuth 令牌（仅在开启 Google Drive 同步时） | 你电脑的 `~/.gbx/cloud/`，仅所有者可读写 | 读写 gbx 在你 Google Drive 中的同步文件 |
 
-gbx 只向你配置的服务（你添加的模型 provider、用于同步的 Google Drive 或 iCloud Drive）发送请求；运行 `gbx update` 时访问 GitHub。gbx 不包含任何分析、遥测或广告。
+gbx 只向你配置的服务（你添加的模型 provider、用于同步的 Google Drive 或 iCloud Drive）发送请求，并在首次下载固定开源运行时或运行 `gbx update` 时访问 GitHub。gbx 不包含任何分析、遥测或广告。
 
 ### 3. Google 用户数据
 
