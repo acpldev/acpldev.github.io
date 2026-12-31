@@ -172,8 +172,8 @@
 <main>
   <div class="wrap hero">
     <h1><span class="mono">gbx</span><br><span data-l="en">Bring your own model provider.</span><span data-l="zh">用你自己的模型服务。</span></h1>
-    <p class="tagline" data-l="en"><strong>A free, open-source launcher and local provider proxy</strong> for the customized open-source Grok Build runtime (<a href="https://github.com/haiboyuwen/gbx-runtime-gb">gbx-runtime-gb</a>) — spanning terminal CLI, browser WebUI, IDE ACP, and MCP.</p>
-    <p class="tagline" data-l="zh"><strong>一款免费、开源的启动器与本地协议代理</strong>，面向深度定制的开源 Grok Build 运行时（<a href="https://github.com/haiboyuwen/gbx-runtime-gb">gbx-runtime-gb</a>），覆盖终端 CLI、浏览器 WebUI、IDE ACP 与 MCP。</p>
+    <p class="tagline" data-l="en"><strong>A free, open-source launcher and local provider proxy</strong> for the customized open-source Grok Build runtime (<a href="https://github.com/acpldev/gbx-runtime-gb">gbx-runtime-gb</a>) — spanning terminal CLI, browser WebUI, IDE ACP, and MCP.</p>
+    <p class="tagline" data-l="zh"><strong>一款免费、开源的启动器与本地协议代理</strong>，面向深度定制的开源 Grok Build 运行时（<a href="https://github.com/acpldev/gbx-runtime-gb">gbx-runtime-gb</a>），覆盖终端 CLI、浏览器 WebUI、IDE ACP 与 MCP。</p>
 
     <div class="install" id="install">
       <div class="tabs" role="tablist" aria-label="Install method">
@@ -211,8 +211,8 @@
   <section id="features">
     <div class="wrap">
       <h2 data-l="en">What gbx does</h2><h2 data-l="zh">gbx 做什么</h2>
-      <p class="lede" data-l="en">gbx launches our customized open-source <a href="https://github.com/haiboyuwen/gbx-runtime-gb">gbx-runtime-gb</a> (forked from open-source <a href="https://github.com/xai-org/grok-build">xai-org/grok-build</a>) across your terminal, local browser (<code>gbx serve</code>), IDE (<code>gbx acp</code>), and MCP hosts — connected to the model provider you choose through a loopback <code>127.0.0.1</code> proxy.</p>
-      <p class="lede" data-l="zh">gbx 驱动深度定制的开源运行时 <a href="https://github.com/haiboyuwen/gbx-runtime-gb">gbx-runtime-gb</a>（fork 自开源 <a href="https://github.com/xai-org/grok-build">xai-org/grok-build</a>），在终端、本地浏览器（<code>gbx serve</code>）、IDE（<code>gbx acp</code>）与 MCP 宿主中通过 <code>127.0.0.1</code> 回环代理接入你选择的模型服务。</p>
+      <p class="lede" data-l="en">gbx launches our customized open-source <a href="https://github.com/acpldev/gbx-runtime-gb">gbx-runtime-gb</a> (forked from open-source <a href="https://github.com/xai-org/grok-build">xai-org/grok-build</a>) across your terminal, local browser (<code>gbx serve</code>), IDE (<code>gbx acp</code>), and MCP hosts — connected to the model provider you choose through a loopback <code>127.0.0.1</code> proxy.</p>
+      <p class="lede" data-l="zh">gbx 驱动深度定制的开源运行时 <a href="https://github.com/acpldev/gbx-runtime-gb">gbx-runtime-gb</a>（fork 自开源 <a href="https://github.com/xai-org/grok-build">xai-org/grok-build</a>），在终端、本地浏览器（<code>gbx serve</code>）、IDE（<code>gbx acp</code>）与 MCP 宿主中通过 <code>127.0.0.1</code> 回环代理接入你选择的模型服务。</p>
 
       <div class="features">
         <div class="feature" data-l="en"><h3>Your API, your key</h3><p>Configure OpenAI- or Anthropic-compatible APIs and models.dev gateways in <code>gbx set</code> with your own API keys, translated locally on <code>127.0.0.1</code> with ephemeral per-session credentials.</p></div>
@@ -242,12 +242,12 @@
       <div class="split">
         <div>
           <h2 data-l="en">Open all the way down</h2><h2 data-l="zh">从上到下都是开源的</h2>
-          <p class="lede" data-l="en"><code>gbx</code> pins an open-source <a href="https://github.com/haiboyuwen/gbx-runtime-gb">haiboyuwen/gbx-runtime-gb</a> release (<code>v1.0.45-1</code>, forked from open-source <code>xai-org/grok-build</code>), built from source in public CI with <code>Distribution::GBX</code> xAI API isolation and <code>GBX_*</code> env prefix isolation. First launch prints the direct GitHub Release URL with a live download progress bar and verifies SHA-256 into <code>~/.gbx/grok/</code>; upstream closed-source auto-updates never replace it. See the full <a href="https://github.com/haiboyuwen/gbx-runtime-gb#disabled--restricted-upstream-grok-build-features-xai--grok-api-isolation">xAI isolation matrix</a>.</p>
-          <p class="lede" data-l="zh"><code>gbx</code> 固定开源运行时 <a href="https://github.com/haiboyuwen/gbx-runtime-gb">haiboyuwen/gbx-runtime-gb</a>（<code>v1.0.45-1</code>，fork 自开源 <code>xai-org/grok-build</code>），在公开 CI 从源码以 <code>Distribution::GBX</code> 隔离模式编译并全量隔离 <code>GBX_*</code> 环境变量。首次启动直连 GitHub Release 打印实时下载进度条并校验 SHA-256 至 <code>~/.gbx/grok/</code>，闭源上游自动更新绝不会覆盖它。详见完整 <a href="https://github.com/haiboyuwen/gbx-runtime-gb#disabled--restricted-upstream-grok-build-features-xai--grok-api-isolation">xAI 隔离清单</a>。</p>
+          <p class="lede" data-l="en"><code>gbx</code> pins an open-source <a href="https://github.com/acpldev/gbx-runtime-gb">acpldev/gbx-runtime-gb</a> release (<code>v1.0.45-1</code>, forked from open-source <code>xai-org/grok-build</code>), built from source in public CI with <code>Distribution::GBX</code> xAI API isolation and <code>GBX_*</code> env prefix isolation. First launch prints the direct GitHub Release URL with a live download progress bar and verifies SHA-256 into <code>~/.gbx/grok/</code>; upstream closed-source auto-updates never replace it. See the full <a href="https://github.com/acpldev/gbx-runtime-gb#disabled--restricted-upstream-grok-build-features-xai--grok-api-isolation">xAI isolation matrix</a>.</p>
+          <p class="lede" data-l="zh"><code>gbx</code> 固定开源运行时 <a href="https://github.com/acpldev/gbx-runtime-gb">acpldev/gbx-runtime-gb</a>（<code>v1.0.45-1</code>，fork 自开源 <code>xai-org/grok-build</code>），在公开 CI 从源码以 <code>Distribution::GBX</code> 隔离模式编译并全量隔离 <code>GBX_*</code> 环境变量。首次启动直连 GitHub Release 打印实时下载进度条并校验 SHA-256 至 <code>~/.gbx/grok/</code>，闭源上游自动更新绝不会覆盖它。详见完整 <a href="https://github.com/acpldev/gbx-runtime-gb#disabled--restricted-upstream-grok-build-features-xai--grok-api-isolation">xAI 隔离清单</a>。</p>
         </div>
         <pre class="term" aria-label="Example output of gbx version and core commands"><span class="dim">$</span> gbx version
 gbx version <span class="ok">v1.0.1-1</span>
-Grok Build 1.0.45-1 <span class="dim">(haiboyuwen/gbx-runtime-gb@115974f831ed)</span>
+Grok Build 1.0.45-1 <span class="dim">(acpldev/gbx-runtime-gb@115974f831ed)</span>
 
 <span class="dim">$</span> gbx set deepseek    <span class="dim"># <span data-l="en">configure a model provider</span><span data-l="zh">配置模型服务</span></span>
 <span class="dim">$</span> gbx                 <span class="dim"># <span data-l="en">launch CLI (/provider, /usage, /helper-model, /log)</span><span data-l="zh">启动终端会话（/provider、/usage、/helper-model、/log）</span></span>
@@ -334,7 +334,7 @@ Grok Build 1.0.45-1 <span class="dim">(haiboyuwen/gbx-runtime-gb@115974f831ed)</
       <h2 data-l="en">Links</h2><h2 data-l="zh">链接</h2>
       <ul class="links">
         <li><a href="https://github.com/acpldev/gbx" data-l="en">Source code and documentation</a><a href="https://github.com/acpldev/gbx" data-l="zh">源码与文档</a></li>
-        <li><a href="https://github.com/haiboyuwen/gbx-runtime-gb" data-l="en">Open-source runtime (gbx-runtime-gb)</a><a href="https://github.com/haiboyuwen/gbx-runtime-gb" data-l="zh">开源运行时（gbx-runtime-gb）</a></li>
+        <li><a href="https://github.com/acpldev/gbx-runtime-gb" data-l="en">Open-source runtime (gbx-runtime-gb)</a><a href="https://github.com/acpldev/gbx-runtime-gb" data-l="zh">开源运行时（gbx-runtime-gb）</a></li>
         <li><a href="https://github.com/acpldev/gbx/releases" data-l="en">Releases</a><a href="https://github.com/acpldev/gbx/releases" data-l="zh">版本发布</a></li>
         <li><a href="privacy.html" data-l="en">Privacy Policy</a><a href="privacy.html" data-l="zh">隐私政策</a></li>
         <li><a href="terms.html" data-l="en">Terms of Service</a><a href="terms.html" data-l="zh">服务条款</a></li>
